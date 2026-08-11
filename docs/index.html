@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ข้อมูลผู้สมัครแข่งขัน กิจกรรมสัปดาห์คณิตศาสตร์ 2569</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Noto Sans Thai', sans-serif;
+  background: #f0ece6;
+  color: #3a3530;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.page-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 40px 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 3px solid #d97757;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.header-left h1 {
+  font-size: 22px;
+  margin: 0 0 4px 0;
+  color: #b6512f;
+  font-weight: 700;
+}
+
+.header-left .subtitle {
+  font-size: 13px;
+  color: #7a756c;
+  margin: 0;
+}
+
+.header-right {
+  text-align: right;
+  font-size: 12px;
+  color: #9a978f;
+}
+
+.view-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.view-btn {
+  background: #fff;
+  border: 1px solid #e6dccf;
+  color: #7a756c;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.view-btn.active {
+  background: #b6512f;
+  border-color: #b6512f;
+  color: #fff;
+}
+
+.summary-cards {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  flex: 1;
+  min-width: 130px;
+  background: #fdf6f0;
+  border: 1px solid #f0ddd0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  text-align: center;
+}
+
+.card .num {
+  font-size: 22px;
+  font-weight: 700;
+  color: #b6512f;
+  display: block;
+}
+
+.card .label {
+  font-size: 11px;
+  color: #7a756c;
+}
+
+h2 {
+  font-size: 16px;
+  color: #b6512f;
+  border-left: 4px solid #d97757;
+  padding-left: 8px;
+  margin: 22px 0 10px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+thead th {
+  background: #b6512f;
+  color: #fff;
+  font-weight: 700;
+  padding: 9px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.summary-table thead th { text-align: center; }
+.summary-table td { text-align: center; }
+.summary-table td.label-cell { text-align: left; }
+
+tbody td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f2e9df;
+}
+
+tbody tr:nth-child(even) { background: #fdf9f5; }
+tbody tr:hover { background: #fbeee2; }
+
+tr.sub-row td.label-cell { padding-left: 26px; color: #7a756c; font-size: 12.5px; }
+tr.sub-row td { background: #fbfaf7; color: #6b6660; }
+tr.total-row td { background: #f6ebe1; font-weight: 700; color: #b6512f; border-top: 2px solid #d97757; }
+
+.table-wrap {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ecdfd4;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.04);
+}
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+
+.tab-btn {
+  background: #fdf6f0;
+  border: 1px solid #f0ddd0;
+  color: #b6512f;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.tab-btn:hover { background: #f6ebe1; }
+.tab-btn.active { background: #d97757; border-color: #d97757; color: #fff; }
+.tab-btn .count { opacity: 0.8; font-weight: 400; font-size: 11.5px; }
+
+.level-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #fdf9f5;
+  border: 1px solid #f2e9df;
+  border-radius: 10px;
+  align-items: center;
+}
+
+.level-filters .filter-label { font-size: 12px; color: #9a978f; margin-right: 4px; }
+
+.chip-btn {
+  background: #fff;
+  border: 1px solid #e6dccf;
+  color: #7a756c;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 5px 13px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.chip-btn:hover { border-color: #d97757; color: #b6512f; }
+.chip-btn.active { background: #b6512f; border-color: #b6512f; color: #fff; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+
+.search-box {
+  flex: 1;
+  min-width: 200px;
+  max-width: 320px;
+  padding: 7px 12px;
+  border: 1px solid #e6dccf;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13.5px;
+  background: #fff;
+}
+
+.search-box:focus { outline: none; border-color: #d97757; }
+.result-count { font-size: 12px; color: #9a978f; }
+
+thead th.sortable { cursor: pointer; user-select: none; }
+thead th .arrow { display: inline-block; margin-left: 4px; opacity: 0.5; font-size: 11px; }
+thead th.sorted .arrow { opacity: 1; }
+
+td.num-cell { color: #b0a99e; width: 34px; }
+td.partner-cell { color: #7a756c; font-size: 12.5px; }
+td.partner-cell.missing { color: #c0552f; font-weight: 700; }
+td.dup-flag { color: #c0552f; font-weight: 700; font-size: 11.5px; }
+
+.note { font-size: 11.5px; color: #9a978f; margin-top: 4px; margin-bottom: 4px; }
+.footer-note { margin-top: 24px; padding-top: 10px; border-top: 1px solid #ecdfd4; font-size: 11px; color: #9a978f; text-align: center; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+<div class="header">
+  <div class="header-left">
+    <h1>ข้อมูลผู้สมัครแข่งขัน</h1>
+    <p class="subtitle">กิจกรรมสัปดาห์คณิตศาสตร์ ปีการศึกษา 2569</p>
+  </div>
+  <div class="header-right" id="genAt">กำลังโหลดข้อมูล...</div>
+</div>
+
+<div class="view-switch">
+  <button class="view-btn active" id="btnOverview">ภาพรวม</button>
+  <button class="view-btn" id="btnList">รายชื่อผู้สมัคร</button>
+</div>
+
+<div id="overviewView"></div>
+<div id="listView" class="hidden"></div>
+
+<div class="footer-note">
+  ข้อมูลอัปเดตอัตโนมัติจากไฟล์คำตอบฟอร์ม Google Form — หน้านี้ไม่แสดงเบอร์โทรศัพท์เพื่อความเป็นส่วนตัวของนักเรียน
+</div>
+
+</div>
+
+<script>
+let DATA = null;
+const GRADE_ORDER = ['ม.1','ม.2','ม.3','ม.4','ม.5','ม.6'];
+const LEVEL_ORDER = ['ม.ต้น','ม.ปลาย'];
+const collator = new Intl.Collator('th', { sensitivity: 'base', numeric: true });
+
+let currentEvent = null;
+let sortKey = 'timestamp';
+let sortDir = 1;
+let searchTerm = '';
+let currentFilter = 'ทั้งหมด';
+
+fetch('./data.json?_=' + Date.now())
+  .then(r => r.json())
+  .then(d => {
+    DATA = d;
+    currentEvent = d.order[0];
+    document.getElementById('genAt').textContent = 'ข้อมูล ณ ' + d.generated_at;
+    renderOverview();
+    buildTabs();
+    buildLevelFilters();
+    renderTable();
+  })
+  .catch(err => {
+    document.getElementById('genAt').textContent = 'โหลดข้อมูลไม่สำเร็จ';
+    console.error(err);
+  });
+
+document.getElementById('btnOverview').onclick = () => switchView('overview');
+document.getElementById('btnList').onclick = () => switchView('list');
+
+function switchView(view) {
+  document.getElementById('btnOverview').classList.toggle('active', view === 'overview');
+  document.getElementById('btnList').classList.toggle('active', view === 'list');
+  document.getElementById('overviewView').classList.toggle('hidden', view !== 'overview');
+  document.getElementById('listView').classList.toggle('hidden', view !== 'list');
+}
+
+function isTeamEvent(ev) { return DATA.team_events.includes(ev); }
+function isGradeSplit(ev) { return DATA.grade_split_events.includes(ev); }
+
+function levelBreakdown(rows) {
+  let ton = 0, plai = 0;
+  rows.forEach(r => { if (r.level === 'ม.ต้น') ton++; else if (r.level === 'ม.ปลาย') plai++; });
+  return { ton, plai };
+}
+
+function gradeBreakdown(rows) {
+  const c = {};
+  GRADE_ORDER.forEach(g => c[g] = 0);
+  rows.forEach(r => { if (c[r.grade] !== undefined) c[r.grade]++; });
+  return c;
+}
+
+function renderOverview() {
+  const el = document.getElementById('overviewView');
+  let totalParticipants = 0;
+  DATA.order.forEach(ev => totalParticipants += DATA.events[ev].length);
+
+  let soloCount = 0;
+  DATA.order.forEach(ev => {
+    DATA.events[ev].forEach(r => { if (r.partner === '(ยังไม่มีคู่)') soloCount++; });
+  });
+
+  let cardsHtml = `
+    <div class="summary-cards">
+      <div class="card"><span class="num">${totalParticipants}</span><span class="label">ผู้สมัครรวม (คน)</span></div>
+      <div class="card"><span class="num">${DATA.order.length}</span><span class="label">รายการแข่งขัน</span></div>
+      <div class="card"><span class="num">${soloCount}</span><span class="label">คนลงเดี่ยวรอคู่ทีม</span></div>
+    </div>`;
+
+  let rowsHtml = '';
+  let totalTon = 0, totalPlai = 0;
+  DATA.order.forEach(ev => {
+    const rows = DATA.events[ev];
+    const { ton, plai } = levelBreakdown(rows);
+    totalTon += ton; totalPlai += plai;
+    const label = DATA.labels[ev] || ev;
+    const teamNote = isTeamEvent(ev) ? ' (ทีม 2 คน)' : '';
+    rowsHtml += `<tr><td class="label-cell"><b>${escapeHtml(label)}${teamNote}</b></td><td>${ton}</td><td>${plai}</td><td>${rows.length}</td></tr>`;
+    if (isGradeSplit(ev)) {
+      const g = gradeBreakdown(rows);
+      GRADE_ORDER.forEach(gr => {
+        if (!g[gr]) return;
+        const isTon = ['ม.1','ม.2','ม.3'].includes(gr);
+        rowsHtml += `<tr class="sub-row"><td class="label-cell">— ${gr}</td><td>${isTon ? g[gr] : ''}</td><td>${isTon ? '' : g[gr]}</td><td></td></tr>`;
+      });
+    }
+  });
+  rowsHtml += `<tr class="total-row"><td class="label-cell">รวมทั้งหมด</td><td>${totalTon}</td><td>${totalPlai}</td><td>${totalParticipants}</td></tr>`;
+
+  el.innerHTML = cardsHtml + `
+    <h2>ยอดผู้สมัครแยกตามรายการ</h2>
+    <div class="table-wrap">
+      <table class="summary-table">
+        <thead><tr><th style="text-align:left;">รายการ</th><th>ม.ต้น</th><th>ม.ปลาย</th><th>รวม (คน)</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+    <p class="note">A-MATH และบอร์ดเกม นับเป็นจำนวนคน (ทีมละ 2 คน) — อัจฉริยภาพทางคณิตศาสตร์ แยกย่อยตามระดับชั้น ม.1-ม.6 ส่วนรายการอื่นแยกตามช่วงชั้น ม.ต้น/ม.ปลาย</p>
+  `;
+}
+
+function buildTabs() {
+  let html = '<div class="tabs" id="tabs"></div><div class="level-filters" id="levelFilters"></div>' +
+    '<div class="toolbar"><input type="text" class="search-box" id="searchBox" placeholder="ค้นหาชื่อ, ชั้น...">' +
+    '<div class="result-count" id="resultCount"></div></div>' +
+    '<div class="table-wrap"><table><thead><tr id="tableHead"></tr></thead><tbody id="tableBody"></tbody></table></div>';
+  document.getElementById('listView').innerHTML = html;
+
+  const tabsEl = document.getElementById('tabs');
+  tabsEl.innerHTML = '';
+  DATA.order.forEach(ev => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (ev === currentEvent ? ' active' : '');
+    btn.innerHTML = (DATA.labels[ev] || ev) + ' <span class="count">(' + DATA.events[ev].length + ')</span>';
+    btn.onclick = () => {
+      currentEvent = ev;
+      sortKey = 'timestamp'; sortDir = 1; searchTerm = ''; currentFilter = 'ทั้งหมด';
+      const sb = document.getElementById('searchBox'); if (sb) sb.value = '';
+      buildTabs(); buildLevelFilters(); renderTable();
+    };
+    tabsEl.appendChild(btn);
+  });
+
+  document.getElementById('searchBox').addEventListener('input', (e) => {
+    searchTerm = e.target.value;
+    renderTable();
+  });
+}
+
+function getFilterField() { return isGradeSplit(currentEvent) ? 'grade' : 'level'; }
+function getFilterOrder() { return isGradeSplit(currentEvent) ? GRADE_ORDER : LEVEL_ORDER; }
+
+function buildLevelFilters() {
+  const field = getFilterField();
+  const rows = DATA.events[currentEvent];
+  const order = getFilterOrder();
+  const counts = {};
+  rows.forEach(r => { const v = r[field] || 'ไม่ระบุ'; counts[v] = (counts[v] || 0) + 1; });
+
+  const el = document.getElementById('levelFilters');
+  el.innerHTML = '';
+  const label = document.createElement('span');
+  label.className = 'filter-label';
+  label.textContent = (field === 'grade' ? 'แยกตามระดับชั้น:' : 'แยกตามช่วงชั้น:');
+  el.appendChild(label);
+
+  const allBtn = document.createElement('button');
+  allBtn.className = 'chip-btn' + (currentFilter === 'ทั้งหมด' ? ' active' : '');
+  allBtn.textContent = 'ทั้งหมด (' + rows.length + ')';
+  allBtn.onclick = () => { currentFilter = 'ทั้งหมด'; buildLevelFilters(); renderTable(); };
+  el.appendChild(allBtn);
+
+  order.forEach(v => {
+    if (!counts[v]) return;
+    const btn = document.createElement('button');
+    btn.className = 'chip-btn' + (currentFilter === v ? ' active' : '');
+    btn.textContent = v + ' (' + counts[v] + ')';
+    btn.onclick = () => { currentFilter = v; buildLevelFilters(); renderTable(); };
+    el.appendChild(btn);
+  });
+}
+
+function getColumns() {
+  const cols = [
+    { key: 'timestamp', label: 'เวลาลงทะเบียน' },
+    { key: 'prefix', label: 'คำนำหน้า' },
+    { key: 'name', label: 'ชื่อ-นามสกุล' },
+    { key: 'class', label: 'ชั้น' },
+    { key: 'level', label: 'ช่วงชั้น' },
+  ];
+  if (isTeamEvent(currentEvent)) cols.push({ key: 'partner', label: 'คู่ทีม' });
+  return cols;
+}
+
+function renderHead() {
+  const cols = getColumns();
+  const tr = document.getElementById('tableHead');
+  tr.innerHTML = '<th class="num-cell">#</th>';
+  cols.forEach(c => {
+    const th = document.createElement('th');
+    th.className = 'sortable' + (sortKey === c.key ? ' sorted' : '');
+    const arrow = sortKey === c.key ? (sortDir === 1 ? '▲' : '▼') : '↕';
+    th.innerHTML = c.label + ' <span class="arrow">' + arrow + '</span>';
+    th.onclick = () => {
+      if (sortKey === c.key) sortDir *= -1; else { sortKey = c.key; sortDir = 1; }
+      renderTable();
+    };
+    tr.appendChild(th);
+  });
+}
+
+function renderTable() {
+  renderHead();
+  const cols = getColumns();
+  let rows = DATA.events[currentEvent].slice();
+
+  if (currentFilter !== 'ทั้งหมด') {
+    const field = getFilterField();
+    rows = rows.filter(r => (r[field] || 'ไม่ระบุ') === currentFilter);
+  }
+
+  if (searchTerm) {
+    const t = searchTerm.toLowerCase();
+    rows = rows.filter(r =>
+      (r.name && r.name.toLowerCase().includes(t)) ||
+      (r.class && String(r.class).toLowerCase().includes(t)) ||
+      (r.partner && r.partner.toLowerCase().includes(t))
+    );
+  }
+
+  rows.sort((a, b) => collator.compare(String(a[sortKey] ?? ''), String(b[sortKey] ?? '')) * sortDir);
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
+  rows.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    let cells = '<td class="num-cell">' + (i + 1) + '</td>';
+    cols.forEach(c => {
+      if (c.key === 'partner') {
+        const missing = r.partner === '(ยังไม่มีคู่)';
+        cells += '<td class="partner-cell' + (missing ? ' missing' : '') + '">' + escapeHtml(r.partner || '') + '</td>';
+      } else {
+        cells += '<td>' + escapeHtml(String(r[c.key] ?? '')) + '</td>';
+      }
+    });
+    tr.innerHTML = cells;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('resultCount').textContent = 'แสดง ' + rows.length + ' / ' + DATA.events[currentEvent].length + ' รายการ';
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+</script>
+
+</body>
+</html>
