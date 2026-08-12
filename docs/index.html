@@ -233,6 +233,43 @@ td.dup-flag { color: #c0552f; font-weight: 700; font-size: 11.5px; }
 .note { font-size: 11.5px; color: #9a978f; margin-top: 4px; margin-bottom: 4px; }
 .footer-note { margin-top: 24px; padding-top: 10px; border-top: 1px solid #ecdfd4; font-size: 11px; color: #9a978f; text-align: center; }
 .hidden { display: none !important; }
+
+.export-bar { display: flex; gap: 8px; margin: 10px 0 16px 0; }
+
+.export-btn {
+  background: #fff;
+  border: 1px solid #e6dccf;
+  color: #7a756c;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 7px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.export-btn:hover { border-color: #d97757; color: #b6512f; }
+
+.print-title { display: none; }
+
+@media print {
+  body { background: #fff; }
+  .page-wrap { max-width: 100%; padding: 10px; }
+  .no-print { display: none !important; }
+  .print-title {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    color: #b6512f;
+    border-bottom: 2px solid #d97757;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+  thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .table-wrap { border: none; box-shadow: none; }
+  .footer-note { display: none; }
+  .header-right { display: none; }
+}
 </style>
 </head>
 <body>
@@ -246,7 +283,9 @@ td.dup-flag { color: #c0552f; font-weight: 700; font-size: 11.5px; }
   <div class="header-right" id="genAt">กำลังโหลดข้อมูล...</div>
 </div>
 
-<div class="view-switch">
+<div class="print-title" id="printTitle"></div>
+
+<div class="view-switch no-print">
   <button class="view-btn active" id="btnOverview">ภาพรวม</button>
   <button class="view-btn" id="btnList">รายชื่อผู้สมัคร</button>
 </div>
@@ -271,6 +310,8 @@ let sortKey = 'timestamp';
 let sortDir = 1;
 let searchTerm = '';
 let currentFilter = 'ทั้งหมด';
+let currentTableRows = [];
+let currentTableCols = [];
 
 fetch('./data.json?_=' + Date.now())
   .then(r => r.json())
@@ -314,8 +355,38 @@ function gradeBreakdown(rows) {
   return c;
 }
 
+function buildOverviewRows() {
+  const header = ['รายการ', 'ม.ต้น', 'ม.ปลาย', 'รวม (คน)'];
+  const rows = [];
+  let totalTon = 0, totalPlai = 0, totalAll = 0;
+  DATA.order.forEach(ev => {
+    const evRows = DATA.events[ev];
+    const { ton, plai } = levelBreakdown(evRows);
+    totalTon += ton; totalPlai += plai; totalAll += evRows.length;
+    const label = (DATA.labels[ev] || ev) + (isTeamEvent(ev) ? ' (ทีม 2 คน)' : '');
+    rows.push({ label, ton, plai, total: evRows.length, kind: 'event' });
+    if (isGradeSplit(ev)) {
+      const g = gradeBreakdown(evRows);
+      GRADE_ORDER.forEach(gr => {
+        if (!g[gr]) return;
+        const isTon = ['ม.1','ม.2','ม.3'].includes(gr);
+        rows.push({
+          label: '— ' + gr,
+          ton: isTon ? g[gr] : '',
+          plai: isTon ? '' : g[gr],
+          total: '',
+          kind: 'sub',
+        });
+      });
+    }
+  });
+  rows.push({ label: 'รวมทั้งหมด', ton: totalTon, plai: totalPlai, total: totalAll, kind: 'total' });
+  return { header, rows };
+}
+
 function renderOverview() {
   const el = document.getElementById('overviewView');
+  const { rows } = buildOverviewRows();
   let totalParticipants = 0;
   DATA.order.forEach(ev => totalParticipants += DATA.events[ev].length);
 
@@ -332,26 +403,17 @@ function renderOverview() {
     </div>`;
 
   let rowsHtml = '';
-  let totalTon = 0, totalPlai = 0;
-  DATA.order.forEach(ev => {
-    const rows = DATA.events[ev];
-    const { ton, plai } = levelBreakdown(rows);
-    totalTon += ton; totalPlai += plai;
-    const label = DATA.labels[ev] || ev;
-    const teamNote = isTeamEvent(ev) ? ' (ทีม 2 คน)' : '';
-    rowsHtml += `<tr><td class="label-cell"><b>${escapeHtml(label)}${teamNote}</b></td><td>${ton}</td><td>${plai}</td><td>${rows.length}</td></tr>`;
-    if (isGradeSplit(ev)) {
-      const g = gradeBreakdown(rows);
-      GRADE_ORDER.forEach(gr => {
-        if (!g[gr]) return;
-        const isTon = ['ม.1','ม.2','ม.3'].includes(gr);
-        rowsHtml += `<tr class="sub-row"><td class="label-cell">— ${gr}</td><td>${isTon ? g[gr] : ''}</td><td>${isTon ? '' : g[gr]}</td><td></td></tr>`;
-      });
-    }
+  rows.forEach(r => {
+    const cls = r.kind === 'total' ? 'total-row' : (r.kind === 'sub' ? 'sub-row' : '');
+    const labelHtml = r.kind === 'event' ? '<b>' + escapeHtml(r.label) + '</b>' : escapeHtml(r.label);
+    rowsHtml += `<tr class="${cls}"><td class="label-cell">${labelHtml}</td><td>${r.ton}</td><td>${r.plai}</td><td>${r.total}</td></tr>`;
   });
-  rowsHtml += `<tr class="total-row"><td class="label-cell">รวมทั้งหมด</td><td>${totalTon}</td><td>${totalPlai}</td><td>${totalParticipants}</td></tr>`;
 
   el.innerHTML = cardsHtml + `
+    <div class="export-bar no-print">
+      <button class="export-btn" onclick="exportCSV('overview')">ดาวน์โหลด Excel / CSV</button>
+      <button class="export-btn" onclick="printPDF('overview')">ดาวน์โหลด PDF</button>
+    </div>
     <h2>ยอดผู้สมัครแยกตามรายการ</h2>
     <div class="table-wrap">
       <table class="summary-table">
@@ -364,9 +426,11 @@ function renderOverview() {
 }
 
 function buildTabs() {
-  let html = '<div class="tabs" id="tabs"></div><div class="level-filters" id="levelFilters"></div>' +
-    '<div class="toolbar"><input type="text" class="search-box" id="searchBox" placeholder="ค้นหาชื่อ, ชั้น...">' +
+  let html = '<div class="tabs no-print" id="tabs"></div><div class="level-filters no-print" id="levelFilters"></div>' +
+    '<div class="toolbar no-print"><input type="text" class="search-box" id="searchBox" placeholder="ค้นหาชื่อ, ชั้น...">' +
     '<div class="result-count" id="resultCount"></div></div>' +
+    '<div class="export-bar no-print"><button class="export-btn" onclick="exportCSV(\'list\')">ดาวน์โหลด Excel / CSV</button>' +
+    '<button class="export-btn" onclick="printPDF(\'list\')">ดาวน์โหลด PDF</button></div>' +
     '<div class="table-wrap"><table><thead><tr id="tableHead"></tr></thead><tbody id="tableBody"></tbody></table></div>';
   document.getElementById('listView').innerHTML = html;
 
@@ -474,6 +538,9 @@ function renderTable() {
 
   rows.sort((a, b) => collator.compare(String(a[sortKey] ?? ''), String(b[sortKey] ?? '')) * sortDir);
 
+  currentTableRows = rows;
+  currentTableCols = cols;
+
   const tbody = document.getElementById('tableBody');
   tbody.innerHTML = '';
   rows.forEach((r, i) => {
@@ -497,6 +564,69 @@ function renderTable() {
 function escapeHtml(s) {
   return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
+
+function csvCell(v) {
+  const s = String(v ?? '');
+  if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+  return s;
+}
+
+function sanitizeFilename(s) {
+  return s.replace(/[\\/:*?"<>|]/g, '_');
+}
+
+function todayStr() {
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportCSV(kind) {
+  let header, rows, filenameBase;
+  if (kind === 'overview') {
+    const d = buildOverviewRows();
+    header = d.header;
+    rows = d.rows.map(r => [r.label, r.ton, r.plai, r.total]);
+    filenameBase = 'ภาพรวม_กิจกรรมสัปดาห์คณิตศาสตร์2569';
+  } else {
+    header = ['#'].concat(currentTableCols.map(c => c.label));
+    rows = currentTableRows.map((r, i) => [i + 1].concat(currentTableCols.map(c => r[c.key] ?? '')));
+    filenameBase = (DATA.labels[currentEvent] || currentEvent) + '_รายชื่อผู้สมัคร';
+  }
+  const csv = '﻿' + [header].concat(rows).map(row => row.map(csvCell).join(',')).join('\r\n');
+  downloadBlob(csv, sanitizeFilename(filenameBase) + '_' + todayStr() + '.csv', 'text/csv;charset=utf-8;');
+}
+
+function printPDF(kind) {
+  const label = kind === 'overview' ? 'ภาพรวม' : (DATA.labels[currentEvent] || currentEvent);
+  document.title = label + ' - กิจกรรมสัปดาห์คณิตศาสตร์ 2569';
+  const printTitleEl = document.getElementById('printTitle');
+  if (printTitleEl) {
+    let extra = '';
+    if (kind === 'list') {
+      extra = ' — ' + (currentFilter !== 'ทั้งหมด' ? currentFilter : 'ทั้งหมด');
+      if (searchTerm) extra += ' — ค้นหา: ' + searchTerm;
+    }
+    printTitleEl.textContent = label + extra + ' (ข้อมูล ณ ' + DATA.generated_at + ')';
+  }
+  window.print();
+}
+
+window.addEventListener('afterprint', () => {
+  document.title = 'ข้อมูลผู้สมัครแข่งขัน กิจกรรมสัปดาห์คณิตศาสตร์ 2569';
+});
 </script>
 
 </body>
